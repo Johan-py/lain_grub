@@ -44,8 +44,9 @@ set_grub_var() {
 
 set_grub_var GRUB_THEME "\"/boot/grub/themes/$THEME_NAME/theme.txt\""
 set_grub_var GRUB_GFXMODE "1920x1080"
-set_grub_var GRUB_DEFAULT "saved"
-set_grub_var GRUB_SAVEDEFAULT "true"
+# Arrancar por defecto la primera entrada (Arch) y no recordar la ultima.
+set_grub_var GRUB_DEFAULT "0"
+$SUDO sed -i -E 's|^[#[:space:]]*GRUB_SAVEDEFAULT=.*|#GRUB_SAVEDEFAULT=true|' "$GRUB_DEFAULT" || true
 
 echo -e "${bgreen}GRUB theme installed at $THEME_DIR${reset}"
 echo -e "${byellow}Remember to regenerate your GRUB config, for example:${reset}"
